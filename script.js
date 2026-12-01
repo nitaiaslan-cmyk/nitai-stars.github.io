@@ -1,26 +1,10 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-toggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-});
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
-document.getElementById('year').textContent = new Date().getFullYear();
-
-document.getElementById('join-form').addEventListener('submit', function(event) {
-  event.preventDefault();
-  const data = new FormData(this);
-  const subject = encodeURIComponent('פנייה להצטרפות ל-Nitai Stars');
-  const body = encodeURIComponent(
-    'שלום Nitai Stars,\n\n' +
-    'שם: ' + (data.get('name') || '') + '\n' +
-    'תחום פעילות: ' + (data.get('field') || '') + '\n' +
-    'קישור: ' + (data.get('link') || '') + '\n\n' +
-    'קצת עליי:\n' + (data.get('message') || '') + '\n\n' +
-    'נשלח דרך אתר Nitai Stars.'
-  );
-  window.location.href = 'mailto:officenitaistars@gmail.com?subject=' + subject + '&body=' + body;
-});
+const $=s=>document.querySelector(s);$('#year').textContent=new Date().getFullYear();$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+$('#joinForm').onsubmit=e=>{e.preventDefault();let d=new FormData(e.target);let body=encodeURIComponent(`שם: ${d.get('name')}\nתחום: ${d.get('category')}\nקישור: ${d.get('link')}\nפרטים: ${d.get('message')}`);location.href='mailto:officenitaistars@gmail.com?subject='+encodeURIComponent('פנייה ל-Nitai Stars')+'&body='+body;};
+// Add Supabase Project URL and publishable/anon key here. Never use a service_role key in browser code.
+const SUPABASE_URL='YOUR_SUPABASE_URL', SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
+let db=null;if(window.supabase&&SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY')db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+$('#loginForm').onsubmit=async e=>{e.preventDefault();if(!db){$('#loginMessage').textContent='יש לחבר תחילה פרויקט Supabase לפי הוראות ההתקנה.';return}$('#loginMessage').textContent='מתחבר...';let {error}=await db.auth.signInWithPassword({email:$('#email').value,password:$('#password').value});if(error){$('#loginMessage').textContent='הכניסה נכשלה. בדקו פרטים או פנו להנהלה.';return}await dashboard()};
+async function dashboard(){let {data:{user}}=await db.auth.getUser();if(!user)return;let {data:p,error}=await db.from('profiles').select('*').eq('id',user.id).single();if(error||!p){$('#loginMessage').textContent='לא נמצא פרופיל. פנו להנהלה.';return}$('#loginForm').hidden=true;$('#dashboard').hidden=false;$('#welcome').textContent='שלום, '+(p.stage_name||p.full_name||'וברוכים הבאים');$('#role').textContent=p.role==='admin'?'חשבון הנהלה מורשה':'האזור האישי ליוצרים';$('#profile').textContent='תחום: '+(p.category||'לא הוגדר')+' · סטטוס: '+p.status;if(p.role==='admin'){ $('#admin').hidden=false;let {data:users}=await db.from('profiles').select('full_name,stage_name,category,status').eq('role','creator');$('#creators').textContent=users?.length?users.map(x=>`${x.stage_name||x.full_name||'יוצר'} — ${x.category||'ללא תחום'} — ${x.status}`).join(' | '):'עדיין אין יוצרים במערכת';}else{$('#admin').hidden=true}let {data:notes}=await db.from('announcements').select('title,body,created_at').or(`creator_id.eq.${user.id},creator_id.is.null`).order('created_at',{ascending:false});$('#updates').innerHTML='<h3>הודעות ועדכונים</h3>'+(notes||[]).map(n=>`<article><b>${escapeHtml(n.title)}</b><p>${escapeHtml(n.body)}</p></article>`).join('')||'אין עדכונים כרגע.'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#announcement').onsubmit=async e=>{e.preventDefault();let d=new FormData(e.target),{data:{user}}=await db.auth.getUser();let {error}=await db.from('announcements').insert({title:d.get('title'),body:d.get('body'),created_by:user.id});$('#announcement').lastElementChild.textContent=error?'לא ניתן לפרסם. בדקו הרשאות.':'ההודעה פורסמה.';if(!error){e.target.reset();dashboard()}}
+$('#logout').onclick=async()=>{await db.auth.signOut();$('#dashboard').hidden=true;$('#loginForm').hidden=false;$('#loginMessage').textContent='התנתקתם.'};if(db)db.auth.getSession().then(({data})=>{if(data.session)dashboard()});
