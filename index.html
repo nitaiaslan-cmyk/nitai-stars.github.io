@@ -5,7 +5,16 @@
 <title>Nitai Stars | דברים גדולים לוקחים זמן</title><link rel="stylesheet" href="style.css">
 </head>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <body>
+<div id="auth-status"></div>
+<div id="management-panel" hidden>
+  <h2>הנהלת Nitai Stars</h2>
+  <p>ברוך הבא למערכת הניהול</p>
+  <button id="logout-button">התנתקות</button>
+  <h3>משימות</h3>
+  <div id="tasks-list"></div>
+  <h3>הודעות הנהלה</h3>
+  <div id="announcements-list"></div>
+</div>  <body>
 <header class="top"><a class="brand" href="#home"><span class="star">✦</span> NITAI <b>STARS</b><small>A MEMBER OF ASLAN GROUP</small></a>
 <nav><a href="#about">אודות</a><a href="#services">תחומי ייצוג</a><a href="#talents">הכישרונות</a><a href="#join">הצטרפות</a><a href="#contact">יצירת קשר</a><a class="nav-portal" href="#portal">אזור עובדים והנהלה</a></nav><button class="menu" id="menu">☰</button></header>
 <main>
