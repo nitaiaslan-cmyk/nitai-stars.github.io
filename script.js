@@ -1,1 +1,3 @@
+const SUPABASE_URL = "https://tceelmktwpwndzfysfyr.supabase.co";                                                              
+const SUPABASE_KEY = "sb_publishable_swIlqY-d472ThTTBIXLyLg_xT-lTYl9";
 const menu=document.getElementById('menu');const nav=document.querySelector('nav');menu?.addEventListener('click',()=>nav.classList.toggle('open'));document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));document.getElementById('joinForm')?.addEventListener('submit',e=>{e.preventDefault();document.getElementById('joinStatus').textContent='הטופס הודגם בהצלחה. כדי שהפנייה תישמר ותישלח לסוכנות, יש לחבר שירות טפסים מאובטח.';});
