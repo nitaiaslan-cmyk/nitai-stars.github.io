@@ -1,9 +1,20 @@
-NITAI STARS V2 — התקנה
-1. העלו ל-GitHub את index.html, style.css, script.js והחליפו את הקבצים הישנים.
-2. Commit changes. GitHub Pages יפרסם את העדכון.
-3. האזור האישי דורש פרויקט Supabase נפרד: הריצו את supabase_setup.sql ב-SQL Editor.
-4. ב-script.js החליפו YOUR_SUPABASE_URL ואת YOUR_SUPABASE_ANON_KEY בערכי הפרויקט (Publishable/anon key בלבד).
-5. צרו חשבון מנהל ב-Supabase Auth, ואז הריצו את פקודת קידום החשבון למנהל שבסוף קובץ SQL עם כתובת המייל שלכם.
-6. צרו חשבונות ליוצרים דרך Supabase Auth > Users > Invite user. משתמש חדש יקבל אוטומטית תפקיד creator.
-7. הגדירו Site URL ו-Redirect URL לכתובת GitHub Pages שלכם.
-אבטחה: לעולם אל תכניסו service_role key או סיסמת מנהל לקובצי האתר. אל תאפשרו הרשמה פתוחה אם אין בכך צורך. תפקיד admin מוגדר רק דרך SQL על ידי בעל הפרויקט. יש לבדוק הרשאות ופרטיות לפני הכנסת מידע אמיתי.
+NITAI STARS — WEBSITE V5
+
+Files:
+- index.html
+- style.css
+- script.js
+
+Publishing:
+1. Extract this ZIP.
+2. Open the GitHub repository nitai-stars.github.io.
+3. Upload/replace these three files at the repository root (not inside a subfolder).
+4. Commit the changes.
+5. Wait for GitHub Pages to publish, then refresh the site with Ctrl+F5.
+
+Notes:
+- This is the redesigned public-facing website.
+- The staff/management area is intentionally marked as coming soon.
+- No login credentials, secret keys, or database passwords are included.
+- The contact email link opens the visitor's email application.
+- The website does not claim to save application forms until a real backend is connected.
